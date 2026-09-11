@@ -7,32 +7,37 @@ export const CURATED_LOOKS: LookbookLook[] = [
   {
     id: 'look-1',
     title: 'Modern City Streetwear',
-    subtitle: 'Clean jacket paired with relaxed trousers',
+    subtitle: 'Technical cropped jacket paired with relaxed cargo trousers',
     vibe: 'Casual Street Style',
     matchScore: 98,
-    description: 'A stylish and comfortable outfit with a light cropped jacket, matching cargo pants, and simple accessories for day or night.',
-    imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80',
+    description: 'A stylish and comfortable outfit with a light cropped jacket, matching cargo pants, and silver accessories for urban exploration.',
+    imageUrl: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
     ],
     tags: ['Streetwear', 'Casual', 'Everyday'],
-    occasion: 'Weekend Outing / Dinner With Friends',
+    occasion: 'Weekend Outing / City Exploration',
     colorPalette: ['#1A102E', '#2A1B4D', '#B7A4D8', '#F2C94C', '#0C0F0F'],
     stylingTips: [
       'Wear the cropped jacket over a plain black top for an effortless look',
-      'Pair with clean leather sneakers or low boots',
+      'Pair with clean leather sneakers or low lug-sole boots',
       'Add a simple gold necklace for a nice touch of shine'
     ],
     items: [
       {
         id: 'item-1',
-        name: 'Cropped Utility Jacket',
+        name: 'Cropped Utility Flight Jacket',
         brand: 'Helmut Atelier',
         retailer: 'FARFETCH',
         price: 680,
-        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Technical cotton-twill blend with brushed silver zip hardware',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['XS', 'S', 'M', 'L']
@@ -43,7 +48,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Khaite',
         retailer: 'SSENSE',
         price: 420,
-        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: '100% heavyweight mulberry silk with comfortable elasticated hem',
         category: 'top',
         inStock: true,
         sizeAvailable: ['S', 'M']
@@ -54,7 +64,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Acne Studios',
         retailer: 'Net-a-Porter',
         price: 590,
-        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Structured organic cotton with adjustable tapered toggle cuffs',
         category: 'bottom',
         inStock: true,
         sizeAvailable: ['26', '28', '30', '32']
@@ -65,7 +80,11 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'StyleCue Collection',
         retailer: 'StyleCue Store',
         price: 340,
-        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: '18K gold vermeil over recycled 925 sterling silver',
         category: 'jewelry',
         inStock: true,
         sizeAvailable: ['One Size']
@@ -75,23 +94,23 @@ export const CURATED_LOOKS: LookbookLook[] = [
   {
     id: 'look-2',
     title: 'Elegant Evening Silk Dress',
-    subtitle: 'Smooth silk dress with a warm evening coat',
+    subtitle: 'Smooth bias-cut silk slip dress with cashmere wrap coat',
     vibe: 'Classic Evening',
     matchScore: 99,
-    description: 'An elegant long silk dress paired with a soft cashmere coat and gold clutch, perfect for dinner parties, weddings, and galas.',
+    description: 'An alluring long silk slip dress paired with a soft cashmere coat and gold clutch, perfect for dinner dates, cocktail parties, and galas.',
     imageUrl: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['Evening', 'Formal', 'Silk Dress'],
-    occasion: 'Cocktail Party & Wedding Reception',
+    tags: ['Evening', 'Silk Dress'],
+    occasion: 'Dinner Date, Cocktail Party & Evening Gala',
     colorPalette: ['#121414', '#D4AF37', '#38265A', '#E2E2E2', '#5F004F'],
     stylingTips: [
       'Keep your jewelry simple with small gold hoop earrings',
       'Wear with neutral heel sandals or classic pumps',
-      'Drape the coat gently over your shoulders when it gets cool'
+      'Drape the coat gently over your shoulders when entering the venue'
     ],
     items: [
       {
@@ -100,18 +119,27 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'The Row',
         retailer: 'Net-a-Porter',
         price: 1890,
-        image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Bias-cut 100% Italian sand-washed silk charmeuse',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['S', 'M', 'L']
       },
       {
         id: 'item-6',
-        name: 'Cashmere Winter Evening Coat',
+        name: 'Cashmere Evening Wrap Coat',
         brand: 'Brunello Cucinelli',
         retailer: 'Saks Fifth Avenue',
         price: 3450,
-        image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Double-face pure Mongolian cashmere with subtle pick-stitch trim',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['XS', 'S', 'M']
@@ -122,7 +150,11 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Bottega Veneta',
         retailer: 'FARFETCH',
         price: 2600,
-        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Hand-sculpted polished brass with magnetic snap closure',
         category: 'accessories',
         inStock: true,
         sizeAvailable: ['One Size']
@@ -131,32 +163,38 @@ export const CURATED_LOOKS: LookbookLook[] = [
   },
   {
     id: 'look-3',
-    title: 'Modern Business Suit',
-    subtitle: 'Sharp tailored blazer with wide-leg trousers',
+    title: 'Modern Business Power Suit',
+    subtitle: 'Sharp tailored hourglass blazer with wide-leg trousers',
     vibe: 'Work & Business',
     matchScore: 96,
-    description: 'A crisp, professional suit that makes you look and feel confident in office meetings, presentations, and client dinners.',
+    description: 'A crisp, professional suit that makes you look and feel confident in boardroom meetings, executive presentations, and conferences.',
     imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['Office', 'Business', 'Blazer'],
+    tags: ['Work', 'Formal', 'Business', 'Blazer'],
     occasion: 'Office Meetings & Keynote Presentations',
     colorPalette: ['#1C1E24', '#4A4551', '#EBE2DC', '#B7A4D8', '#100C1A'],
     stylingTips: [
-      'Wear the blazer buttoned with trousers for meetings, or open over a t-shirt for casual days',
+      'Wear the blazer buttoned with trousers for meetings, or open over a silk blouse for casual days',
       'Pair with pointed loafers or comfortable leather flats',
       'Carry a sleek laptop bag or leather tote'
     ],
     items: [
       {
         id: 'item-8',
-        name: 'Tailored Hourglass Blazer',
+        name: 'Tailored Hourglass Wool Blazer',
         brand: 'Mugler Studio',
         retailer: 'SSENSE',
         price: 1450,
-        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Fine virgin wool blend with structured padded shoulders and silk lining',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['36', '38', '40', '42']
@@ -167,7 +205,11 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Totême',
         retailer: 'Nordstrom',
         price: 620,
-        image: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'High-waist flowing gabardine with deep front knife pleats',
         category: 'bottom',
         inStock: true,
         sizeAvailable: ['S', 'M', 'L']
@@ -177,15 +219,16 @@ export const CURATED_LOOKS: LookbookLook[] = [
   {
     id: 'look-4',
     title: 'Rainproof Street Parka',
-    subtitle: 'Waterproof coat with comfortable layers',
+    subtitle: 'Waterproof technical shell with comfortable urban layers',
     vibe: 'Modern Techwear',
     matchScore: 97,
-    description: 'A stylish, weather-ready outfit with a waterproof parka coat designed for city walks and rainy days.',
+    description: 'A stylish, weather-ready outfit with a waterproof parka coat designed for city walks and unpredictable rainy days.',
     imageUrl: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['All-Weather', 'Outerwear', 'Street'],
+    tags: ['Streetwear', 'All-Weather', 'Outerwear'],
     occasion: 'Travel & Rainy City Days',
     colorPalette: ['#0B0D12', '#260058', '#FFADE3', '#F2C94C', '#D2BCFA'],
     stylingTips: [
@@ -199,7 +242,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Sacai',
         retailer: 'StyleCue Exclusive',
         price: 1280,
-        image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Triple-layer Gore-Tex membrane with taped internal seams',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['M', 'L', 'XL']
@@ -208,22 +256,22 @@ export const CURATED_LOOKS: LookbookLook[] = [
   },
   {
     id: 'look-5',
-    title: 'Cozy Cashmere & Wool',
+    title: 'Cozy Cashmere & Wool Cape',
     subtitle: 'Soft cream knitwear with relaxed wool pants',
     vibe: 'Relaxed Comfort',
     matchScore: 99,
     description: 'Super soft, warm cashmere cape and cozy pants in neutral cream tones, great for weekend getaways and coffee dates.',
     imageUrl: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['Cashmere', 'Warm', 'Comfort'],
-    occasion: 'Weekend Brunch & Travel',
+    tags: ['Casual', 'Comfort', 'Cashmere'],
+    occasion: 'Weekend Brunch & Travel Getaway',
     colorPalette: ['#F5F5F0', '#D6C7B2', '#8C7A6B', '#1E1B18'],
     stylingTips: [
       'Drape the cape over your shoulders for instant cozy style',
-      'Pair with warm leather boots and sunglasses'
+      'Pair with warm leather boots and tortoiseshell sunglasses'
     ],
     items: [
       {
@@ -232,7 +280,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Loro Piana',
         retailer: 'Net-a-Porter',
         price: 2850,
-        image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Grade-A baby cashmere with fringed rolled edge detailing',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['One Size']
@@ -243,7 +296,11 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Khaite',
         retailer: 'SSENSE',
         price: 890,
-        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: '70% merino wool, 30% Mulberry silk lightweight knit blend',
         category: 'bottom',
         inStock: true,
         sizeAvailable: ['S', 'M', 'L']
@@ -252,21 +309,23 @@ export const CURATED_LOOKS: LookbookLook[] = [
   },
   {
     id: 'look-6',
-    title: 'Classic Black Tuxedo',
-    subtitle: 'Fitted black blazer with satin collar',
+    title: 'Classic Black-Tie Tuxedo',
+    subtitle: 'Sartorial black smoking jacket with silk satin collar',
     vibe: 'Formal Black Tie',
     matchScore: 98,
-    description: 'A timeless black tuxedo jacket with sleek satin lapels and black trousers for formal dinners and red carpet events.',
-    imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=80',
+    description: 'A timeless black tuxedo jacket with sleek satin lapels and black trousers for formal dinners, galas, and red carpet events.',
+    imageUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1576188973994-49034ef8629b?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1576188973994-49034ef8629b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'
     ],
     tags: ['Formal', 'Black Tie', 'Classic'],
     occasion: 'Red Carpet & Black-Tie Dinners',
     colorPalette: ['#0A0A0E', '#6B21A8', '#E5E7EB', '#F59E0B'],
     stylingTips: [
       'Wear with crisp black trousers and shiny leather dress shoes',
-      'Add crystal or pearl drop earrings for extra elegance'
+      'Add cufflinks or pearl drop accessories for extra elegance'
     ],
     items: [
       {
@@ -275,7 +334,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Saint Laurent',
         retailer: 'FARFETCH',
         price: 3200,
-        image: 'https://images.unsplash.com/photo-1576188973994-49034ef8629b?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1576188973994-49034ef8629b?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1576188973994-49034ef8629b?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Grain de poudre pure wool with lustrous duchess silk satin lapels',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['36', '38', '40']
@@ -285,15 +349,16 @@ export const CURATED_LOOKS: LookbookLook[] = [
   {
     id: 'look-7',
     title: 'Statement Gold Gala Dress',
-    subtitle: 'Eye-catching gold details with fine pleats',
-    vibe: 'Statement Fashion',
+    subtitle: 'Eye-catching sculpted gold bustier with fine pleats',
+    vibe: 'Statement Evening',
     matchScore: 97,
-    description: 'A showstopping dress with sculpted gold details and fine flowing pleats for special awards and milestone events.',
+    description: 'A showstopping dress with sculpted gold details and fine flowing pleats for special awards and gala celebrations.',
     imageUrl: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1535295972055-1c762f4483e5?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1535295972055-1c762f4483e5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['Special Event', 'Party', 'Gold'],
+    tags: ['Evening', 'Formal', 'Special Event'],
     occasion: 'Anniversary & Special Celebrations',
     colorPalette: ['#181024', '#D4AF37', '#E2E8F0', '#4C1D95'],
     stylingTips: [
@@ -307,7 +372,12 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Schiaparelli',
         retailer: 'StyleCue Exclusive',
         price: 6400,
-        image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1535295972055-1c762f4483e5?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Hand-pleated silk chiffon with anatomical hammered gold plated breastplate',
         category: 'outerwear',
         inStock: true,
         sizeAvailable: ['S', 'M']
@@ -323,9 +393,10 @@ export const CURATED_LOOKS: LookbookLook[] = [
     description: 'An easy, good-looking everyday outfit featuring a soft charcoal overshirt, comfortable slacks, and a leather shoulder bag.',
     imageUrl: 'https://images.unsplash.com/photo-1467043237213-65f2da53396f?auto=format&fit=crop&w=1000&q=80',
     detailImages: [
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80'
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
     ],
-    tags: ['Casual', 'Weekend', 'Relaxed'],
+    tags: ['Casual', 'Weekend', 'Comfort'],
     occasion: 'Brunch, Shopping & Weekend Walks',
     colorPalette: ['#1E1E24', '#B7A4D8', '#EAE6E1', '#000000'],
     stylingTips: [
@@ -339,10 +410,178 @@ export const CURATED_LOOKS: LookbookLook[] = [
         brand: 'Studio Nicholson',
         retailer: 'SSENSE',
         price: 495,
-        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1467043237213-65f2da53396f?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Boiled felted wool with horn button fastening and twin patch pockets',
         category: 'top',
         inStock: true,
         sizeAvailable: ['S', 'M', 'L', 'XL']
+      }
+    ]
+  },
+  {
+    id: 'look-9',
+    title: 'Minimalist Ivory Trench & Denim',
+    subtitle: 'Classic clean tailored trench with straight-leg denim',
+    vibe: 'Casual & Clean',
+    matchScore: 98,
+    description: 'A timeless transitional outfit featuring a relaxed ivory trench coat, clean white cotton t-shirt, and vintage wash denim jeans.',
+    imageUrl: 'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1000&q=80',
+    detailImages: [
+      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'
+    ],
+    tags: ['Casual', 'Work', 'Everyday'],
+    occasion: 'City Strolls & Coffee Meetings',
+    colorPalette: ['#F5F5F0', '#B7A4D8', '#1C1E24', '#E2E8F0'],
+    stylingTips: [
+      'Roll the sleeves once to showcase minimalist bracelet stack',
+      'Pairs seamlessly with neutral loafers or white leather trainers'
+    ],
+    items: [
+      {
+        id: 'item-16',
+        name: 'Relaxed Belted Trench Coat',
+        brand: 'Totême',
+        retailer: 'Net-a-Porter',
+        price: 980,
+        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Water-repellent heavy cotton gabardine with raglan sleeves',
+        category: 'outerwear',
+        inStock: true,
+        sizeAvailable: ['S', 'M', 'L']
+      },
+      {
+        id: 'item-17',
+        name: 'Straight-Leg Organic Jeans',
+        brand: 'Khaite',
+        retailer: 'SSENSE',
+        price: 420,
+        image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: '100% Japanese selvedge non-stretch organic denim',
+        category: 'bottom',
+        inStock: true,
+        sizeAvailable: ['26', '28', '30', '32']
+      }
+    ]
+  },
+  {
+    id: 'look-10',
+    title: 'Midnight Velvet Cocktail Suit',
+    subtitle: 'Deep navy velvet blazer with silk lapel details',
+    vibe: 'Classic Evening',
+    matchScore: 99,
+    description: 'Rich midnight velvet blazer paired with tailored tapered pants and crystal drop earrings for evening galas and dinner dates.',
+    imageUrl: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80',
+    detailImages: [
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80'
+    ],
+    tags: ['Evening', 'Formal', 'Dinner'],
+    occasion: 'Fine Dining & Gallery Openings',
+    colorPalette: ['#0C1024', '#D4AF37', '#1E1430', '#E5E7EB'],
+    stylingTips: [
+      'Wear over a silk camisole or buttoned as a standalone jacket',
+      'Accentuate with pointed metallic pumps'
+    ],
+    items: [
+      {
+        id: 'item-18',
+        name: 'Midnight Velvet Tuxedo Blazer',
+        brand: 'Tom Ford',
+        retailer: 'FARFETCH',
+        price: 2750,
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Deep pile cotton velvet with peak grosgrain lapels',
+        category: 'outerwear',
+        inStock: true,
+        sizeAvailable: ['38', '40', '42']
+      }
+    ]
+  },
+  {
+    id: 'look-11',
+    title: 'Oversized Bomber & Leather Trousers',
+    subtitle: 'Matte black flight bomber with high-waist leather flare pants',
+    vibe: 'Trendy Streetwear',
+    matchScore: 97,
+    description: 'High-contrast edgy street style pairing an oversized nylon bomber with soft leather trousers and chunky lug-sole boots.',
+    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80',
+    detailImages: [
+      'https://images.unsplash.com/photo-1508427953056-b00b8d78ebf5?auto=format&fit=crop&w=800&q=80'
+    ],
+    tags: ['Streetwear', 'Edgy'],
+    occasion: 'Concerts, Weekend Outings & Events',
+    colorPalette: ['#0B0D12', '#2A1B4D', '#F2C94C', '#FFADE3'],
+    stylingTips: [
+      'Keep hair slicked back to let the collar and shoulder silhouette stand out',
+      'Add a crossbody mini leather bag'
+    ],
+    items: [
+      {
+        id: 'item-19',
+        name: 'Insulated Flight Bomber Jacket',
+        brand: 'Sacai',
+        retailer: 'SSENSE',
+        price: 1150,
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'High-density ballistic nylon with ribbed wool collar and orange lining',
+        category: 'outerwear',
+        inStock: true,
+        sizeAvailable: ['S', 'M', 'L']
+      }
+    ]
+  },
+  {
+    id: 'look-12',
+    title: 'Fine Gauge Ribbed Knit Dress',
+    subtitle: 'Warm oatmeal ribbed midi dress with suede boots',
+    vibe: 'Comfort & Warmth',
+    matchScore: 98,
+    description: 'Ultra-comfortable fine gauge ribbed knit dress designed for all-day comfort, paired with a luxurious double-faced wool coat.',
+    imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80',
+    detailImages: [
+      'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80'
+    ],
+    tags: ['Comfort', 'Casual', 'Knitwear'],
+    occasion: 'Travel, Weekend Brunch & Casual Dinners',
+    colorPalette: ['#ECE5DF', '#8C7A6B', '#1E1B18', '#D6C7B2'],
+    stylingTips: [
+      'Pair with knee-high suede boots in chocolate brown or tan',
+      'Cinch with a leather belt for enhanced waist definition'
+    ],
+    items: [
+      {
+        id: 'item-20',
+        name: 'Ribbed Merino Midi Dress',
+        brand: 'Loro Piana',
+        retailer: 'Net-a-Porter',
+        price: 1650,
+        image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80',
+        galleryImages: [
+          'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80'
+        ],
+        fabricNote: 'Extra-fine 18.5-micron Australian merino wool in seamless 2x2 rib',
+        category: 'outerwear',
+        inStock: true,
+        sizeAvailable: ['XS', 'S', 'M', 'L']
       }
     ]
   }
@@ -483,39 +722,57 @@ export const RETAILER_PARTNERS: RetailerPartner[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
-    quote: "StyleCue makes shopping online easy and fun. The AI actually understands what styles look great on me, and I never waste time looking at clothes that don't fit.",
-    author: "Elena Rostova",
-    title: "Fashion Stylist & Writer",
-    outletOrAvatar: "VOGUE TECH",
+    quote: "StyleCue makes shopping online so effortless. The AI accurately understands what cuts and fabrics flatter my style, and I never waste time looking at items that don't fit.",
+    author: "Dinithi Jayasinghe",
+    title: "Fashion Columnist & Stylist",
+    outletOrAvatar: "COLOMBO STYLE",
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
     isPress: true
   },
   {
     id: 't2',
-    quote: "I haven't had to spend hours shopping in stores for months. In just a few seconds, StyleCue puts together complete outfits for my work trips, and everything fits when it arrives.",
-    author: "Marcus Chen",
-    title: "Company Founder & Tech Leader",
-    outletOrAvatar: "Client in New York",
+    quote: "I haven't had to spend frustrating hours searching malls in Colombo. In just a few seconds, StyleCue curates complete outfits for my business trips, and every single piece fits when it arrives.",
+    author: "Kasun Perera",
+    title: "Tech Founder & Entrepreneur",
+    outletOrAvatar: "Client in Colombo 07",
     avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
     isPress: false
   },
   {
     id: 't3',
-    quote: "What I love most is that every outfit suggested is in stock in my size right now. You never fall in love with a piece only to find out it is sold out.",
-    author: "Sophia Sterling",
-    title: "Style & Tech Journalist",
-    outletOrAvatar: "ELLE DIGITAL",
+    quote: "What I love most is that every recommended outfit is verified in stock in my exact size right now. You never get excited about a piece only to find out your size is sold out.",
+    author: "Chamari Senanayake",
+    title: "Lifestyle Editor & Designer",
+    outletOrAvatar: "CEYLON TODAY",
     avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
     isPress: true
   },
   {
     id: 't4',
-    quote: "Our store returns dropped significantly because customers are getting the right sizes and outfits matched to their true body shape on the very first try.",
-    author: "Dominic Laurent",
-    title: "Online Store Director",
-    outletOrAvatar: "FORBES",
+    quote: "Our retail boutique returns dropped by over 40% because customers are getting precise size recommendations and complete matching outfits on the very first try.",
+    author: "Nuwan Wickramasinghe",
+    title: "Retail & Apparel Director",
+    outletOrAvatar: "MAS & BRANDIX PARTNER",
     avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
     isPress: true
+  },
+  {
+    id: 't5',
+    quote: "From lightweight linen shirts for tropical weather in Galle to sharp evening blazers for awards nights, the curated looks are exceptionally accurate and stylish.",
+    author: "Shenuka Fernando",
+    title: "Creative Director",
+    outletOrAvatar: "Client in Battaramulla",
+    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+    isPress: false
+  },
+  {
+    id: 't6',
+    quote: "Saved me at least 15 minutes every morning getting ready. The outfit coordination, styling notes, and color palette suggestions are pure genius.",
+    author: "Rashmi Dissanayake",
+    title: "Brand Strategist",
+    outletOrAvatar: "Client in Kandy",
+    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+    isPress: false
   }
 ];
 
@@ -557,7 +814,7 @@ export const HOW_IT_WORKS_STEPS = [
     step: '01',
     title: 'Take a 1-Minute Style Quiz',
     subtitle: 'Tell us about your style and size',
-    desc: 'Answer a few quick questions about your body shape, favorite colors, clothing budget, and where you like to go.',
+    desc: 'Answer a few quick questions about your body shape, favorite colors, preferred aesthetics, and where you like to go.',
     badge: 'Quick & Easy',
     imageUrl: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80'
   },
@@ -598,7 +855,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is StyleCue free to use?",
-    a: "Yes, StyleCue is completely free to take style quizzes, get outfit ideas, and shop items. We also offer an optional VIP membership ($29/month) for unlimited personalized outfit packs and direct stylist advice."
+    a: "Yes, StyleCue is completely free to take style quizzes, explore curated outfit recommendations, and discover matching pieces in your exact size from verified official stores."
   },
   {
     q: "How do clothing stores and brands partner with StyleCue?",

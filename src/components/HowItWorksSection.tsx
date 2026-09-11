@@ -24,7 +24,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onStartQui
           How <span style={{ color: themeConfig.primaryAccent }}>StyleCue</span> Works
         </h2>
         <p className="text-base md:text-lg opacity-80 max-w-2xl mx-auto font-normal">
-          In just 4 easy steps, get personalized outfits that match your style, body shape, and budget.
+          In just 4 easy steps, get personalized outfits that match your style, body shape, and lifestyle.
         </p>
       </div>
 

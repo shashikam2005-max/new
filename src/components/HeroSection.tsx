@@ -87,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl opacity-80 leading-relaxed max-w-xl font-normal">
-            Get personalized outfit ideas chosen for your body shape, taste, and budget. Every piece is in stock in your size and ready to wear.
+            Get personalized outfit ideas chosen for your body shape, taste, and lifestyle. Every piece is in stock in your size and ready to wear.
           </p>
 
           {/* Action CTAs */}

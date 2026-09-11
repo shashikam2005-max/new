@@ -21,7 +21,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({ onStartQuiz })
           Smarter, Easier <span style={{ color: themeConfig.primaryAccent }}>Everyday Styling</span>
         </h2>
         <p className="text-base md:text-lg opacity-80 max-w-2xl mx-auto font-normal">
-          We help you look your best every day with outfit suggestions tailored to your taste, body type, and budget.
+          We help you look your best every day with outfit suggestions tailored to your taste, body type, and lifestyle.
         </p>
       </div>
 

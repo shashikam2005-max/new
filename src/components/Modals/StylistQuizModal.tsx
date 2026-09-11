@@ -18,7 +18,7 @@ export const StylistQuizModal: React.FC<StylistQuizModalProps> = ({ isOpen, onCl
   const [fitPreference, setFitPreference] = useState('Womenswear');
   const [aesthetic, setAesthetic] = useState('Modern & Casual');
   const [colorTone, setColorTone] = useState('Warm Cream & Charcoal');
-  const [budgetTier, setBudgetTier] = useState('$150 – $400 / Outfit');
+  const [occasionFocus, setOccasionFocus] = useState('Everyday & Casual Outings');
 
   if (!isOpen) return null;
 
@@ -69,7 +69,7 @@ export const StylistQuizModal: React.FC<StylistQuizModalProps> = ({ isOpen, onCl
                   {step === 1 && 'Clothing Category'}
                   {step === 2 && 'Style Preference'}
                   {step === 3 && 'Color Choices'}
-                  {step === 4 && 'Budget'}
+                  {step === 4 && 'Occasion Focus'}
                 </span>
               </div>
               <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
@@ -199,32 +199,31 @@ export const StylistQuizModal: React.FC<StylistQuizModalProps> = ({ isOpen, onCl
               {step === 4 && (
                 <div className="space-y-4">
                   <h3 className="text-xl font-bold">
-                    What is your target budget per complete outfit?
+                    What is your primary styling goal?
                   </h3>
                   <p className="text-xs opacity-75">
-                    We will recommend clothing within your price range.
+                    We will tailor complete looks designed for your everyday lifestyle.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                     {[
-                      { id: '$150 – $400 / Outfit', title: 'Budget Friendly', desc: 'Zara, Mango, ASOS, H&M Premium' },
-                      { id: '$400 – $1,200 / Outfit', title: 'Mid-Tier Brands', desc: 'Ganni, Sandro, Maje, COS, Reformation' },
-                      { id: '$1,200+ / Outfit', title: 'Designer & Luxury', desc: 'Acne Studios, Totême, The Row, Gucci' }
+                      { id: 'Daily & Weekend Capsule', title: 'Daily & Weekend Capsule', desc: 'Effortless everyday wear, brunch, and casual strolls' },
+                      { id: 'Work & Professional Wardrobe', title: 'Work & Professional Wardrobe', desc: 'Meetings, keynote events, and office presentations' },
+                      { id: 'Evening, Gala & Special Events', title: 'Evening, Gala & Special Events', desc: 'Cocktail parties, galas, celebrations, and travel' }
                     ].map((item) => (
                       <button
                         key={item.id}
-                        onClick={() => setBudgetTier(item.id)}
+                        onClick={() => setOccasionFocus(item.id)}
                         className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
-                          budgetTier === item.id
+                          occasionFocus === item.id
                             ? 'glass-panel-elevated shadow-lg font-bold'
                             : 'glass-panel opacity-70 hover:opacity-100'
                         }`}
                         style={{
-                          borderColor: budgetTier === item.id ? themeConfig.primaryAccent : 'transparent'
+                          borderColor: occasionFocus === item.id ? themeConfig.primaryAccent : 'transparent'
                         }}
                       >
                         <div className="font-bold text-sm mb-1">{item.title}</div>
-                        <div className="text-xs font-mono mb-1 font-bold" style={{ color: themeConfig.primaryAccent }}>{item.id}</div>
-                        <div className="text-[11px] opacity-70">{item.desc}</div>
+                        <div className="text-[11px] opacity-70 leading-relaxed">{item.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -269,7 +268,7 @@ export const StylistQuizModal: React.FC<StylistQuizModalProps> = ({ isOpen, onCl
                 Finding Outfits For You...
               </h3>
               <p className="text-sm opacity-70 max-w-sm mx-auto font-mono">
-                Matching your sizes, colors, and budget across verified online stores...
+                Matching your sizes, colors, and styling goals across verified online stores...
               </p>
             </div>
           )}
@@ -294,7 +293,7 @@ export const StylistQuizModal: React.FC<StylistQuizModalProps> = ({ isOpen, onCl
                 </h3>
 
                 <p className="text-xs sm:text-sm opacity-80 max-w-lg mx-auto leading-relaxed">
-                  Your style profile is set for {fitPreference} with {colorTone} colors in the {budgetTier} range.
+                  Your style profile is set for {fitPreference} with {colorTone} colors focused on {occasionFocus}.
                 </p>
 
                 <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs">

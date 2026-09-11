@@ -113,7 +113,6 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
   const [isMuted, setIsMuted] = useState(false);
   const [customVideoSrc, setCustomVideoSrc] = useState<string | null>(styleCueVideo);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'video' | 'storyboard'>('video');
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -169,15 +168,6 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
     }
   };
 
-  const handleChapterClick = (timeStart: number) => {
-    setCurrentTime(timeStart);
-    if (videoRef.current && customVideoSrc) {
-      videoRef.current.currentTime = timeStart;
-      videoRef.current.play();
-    }
-    setIsPlaying(true);
-  };
-
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -227,36 +217,6 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
         <p className="text-base sm:text-lg opacity-80 leading-relaxed font-normal">
           See how StyleCue turns chaotic clothing racks and fitting room frustration into an effortless, personalized styling experience in under 60 seconds.
         </p>
-
-        {/* View mode toggle */}
-        <div className="inline-flex p-1 rounded-2xl glass-panel border border-white/10 mt-2">
-          <button
-            onClick={() => setActiveTab('video')}
-            className={`px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'video'
-                ? 'text-slate-900 font-bold shadow-md'
-                : 'opacity-70 hover:opacity-100'
-            }`}
-            style={{
-              backgroundColor: activeTab === 'video' ? themeConfig.primaryAccent : 'transparent'
-            }}
-          >
-            Interactive Video Player
-          </button>
-          <button
-            onClick={() => setActiveTab('storyboard')}
-            className={`px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'storyboard'
-                ? 'text-slate-900 font-bold shadow-md'
-                : 'opacity-70 hover:opacity-100'
-            }`}
-            style={{
-              backgroundColor: activeTab === 'storyboard' ? themeConfig.primaryAccent : 'transparent'
-            }}
-          >
-            Scene-by-Scene Storyboard
-          </button>
-        </div>
       </div>
 
       {/* Main Video Presentation Player */}
@@ -438,32 +398,6 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
               </div>
             </div>
           </div>
-
-          {/* Quick chapter scrubber bar */}
-          <div className="grid grid-cols-6 gap-1.5 pt-1">
-            {VIDEO_CHAPTERS.map((ch) => {
-              const isCurrent = currentTime >= ch.timeStart && currentTime < ch.timeEnd;
-              return (
-                <button
-                  key={ch.id}
-                  onClick={() => handleChapterClick(ch.timeStart)}
-                  className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
-                    isCurrent
-                      ? 'glass-panel-elevated shadow-lg border-opacity-100'
-                      : 'glass-panel opacity-60 hover:opacity-100 border-white/5'
-                  }`}
-                  style={{
-                    borderColor: isCurrent ? themeConfig.primaryAccent : undefined
-                  }}
-                >
-                  <div className="flex items-center gap-1 text-[10px] font-mono font-bold" style={{ color: isCurrent ? themeConfig.primaryAccent : undefined }}>
-                    <span>0{ch.id}</span>
-                  </div>
-                  <div className="text-[11px] font-bold truncate mt-0.5">{ch.title}</div>
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Right Column: Narrative Breakdown & Interactive Story Highlights */}
@@ -531,53 +465,6 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
           </div>
         </div>
       </div>
-
-      {/* Storyboard View (when toggled) */}
-      {activeTab === 'storyboard' && (
-        <div className="mt-12 space-y-6 animate-in fade-in duration-300">
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl font-bold">The StyleCue Journey (Storyboard)</h3>
-            <p className="text-xs opacity-75">Click on any frame to jump the video directly to that key moment.</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {VIDEO_CHAPTERS.map((ch) => (
-              <div
-                key={ch.id}
-                onClick={() => {
-                  handleChapterClick(ch.timeStart);
-                  setActiveTab('video');
-                }}
-                className="group rounded-3xl overflow-hidden glass-panel-elevated border border-white/10 hover:border-white/30 transition-all shadow-xl cursor-pointer"
-              >
-                <div className="h-44 relative overflow-hidden">
-                  <img
-                    src={ch.screenshot}
-                    alt={ch.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full glass-panel text-[10px] font-mono font-bold">
-                    Scene 0{ch.id} • {formatTime(ch.timeStart)}
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                    <span className="font-bold text-sm">{ch.title}</span>
-                    <Play className="w-4 h-4 opacity-75 group-hover:opacity-100 group-hover:scale-110 transition-all" />
-                  </div>
-                </div>
-                <div className="p-4 space-y-1.5">
-                  <div className="text-xs font-semibold" style={{ color: themeConfig.primaryAccent }}>
-                    {ch.subtitle}
-                  </div>
-                  <p className="text-[11px] opacity-70 leading-relaxed line-clamp-2">
-                    {ch.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 };

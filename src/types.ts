@@ -20,6 +20,8 @@ export interface LookItem {
   retailer: string;
   price: number;
   image: string;
+  galleryImages?: string[];
+  fabricNote?: string;
   category: 'top' | 'bottom' | 'outerwear' | 'footwear' | 'accessories' | 'jewelry';
   inStock: boolean;
   sizeAvailable: string[];
