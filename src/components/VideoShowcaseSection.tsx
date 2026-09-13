@@ -14,10 +14,16 @@ import {
   ShoppingBag,
   Scan,
   CreditCard,
-  Smile
+  Smile,
+  Trash2,
+  Link as LinkIcon,
+  HardDrive,
+  Check,
+  X,
+  ExternalLink
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import styleCueVideo from '../../Stylecue_video.mp4';
+import { saveVideoToDB, getVideoFromDB, deleteVideoFromDB } from '../utils/videoStorage';
 
 interface VideoShowcaseSectionProps {
   onStartQuiz: () => void;
@@ -111,12 +117,80 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(18);
   const [isMuted, setIsMuted] = useState(false);
-  const [customVideoSrc, setCustomVideoSrc] = useState<string | null>(styleCueVideo);
+  const [customVideoSrc, setCustomVideoSrc] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Persistent storage states
+  const [videoOrigin, setVideoOrigin] = useState<'server' | 'indexedDB' | 'url' | null>(null);
+  const [videoFileName, setVideoFileName] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [saveToast, setSaveToast] = useState<string | null>(null);
+  const [isUrlModalOpen, setIsUrlModalOpen] = useState(false);
+  const [urlInputValue, setUrlInputValue] = useState('');
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const activeBlobUrlRef = useRef<string | null>(null);
+
+  // Load persistent video on mount (Check server static asset -> IndexedDB -> Saved URL)
+  useEffect(() => {
+    let isMounted = true;
+
+    async function initializeVideo() {
+      // 1. Check if Stylecue_video.mp4 is already in the server public directory
+      try {
+        const checkRes = await fetch('/Stylecue_video.mp4', { method: 'HEAD' });
+        if (checkRes.ok) {
+          const contentType = checkRes.headers.get('content-type') || '';
+          if (!contentType.includes('text/html')) {
+            if (isMounted) {
+              setCustomVideoSrc('/Stylecue_video.mp4');
+              setVideoOrigin('server');
+              setVideoFileName('Stylecue_video.mp4 (Server Asset)');
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Continue fallback
+      }
+
+      // 2. Check IndexedDB persistent client storage
+      try {
+        const stored = await getVideoFromDB();
+        if (stored && stored.blob) {
+          const blobUrl = URL.createObjectURL(stored.blob);
+          activeBlobUrlRef.current = blobUrl;
+          if (isMounted) {
+            setCustomVideoSrc(blobUrl);
+            setVideoOrigin('indexedDB');
+            setVideoFileName(stored.name || 'Stylecue_video.mp4');
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not read from IndexedDB:', err);
+      }
+
+      // 3. Check persistent localStorage URL
+      const savedUrl = localStorage.getItem('stylecue_persistent_video_url');
+      if (savedUrl && isMounted) {
+        setCustomVideoSrc(savedUrl);
+        setVideoOrigin('url');
+        setVideoFileName(savedUrl.split('/').pop()?.split('?')[0] || 'Linked Video');
+      }
+    }
+
+    initializeVideo();
+
+    return () => {
+      isMounted = false;
+      if (activeBlobUrlRef.current) {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+      }
+    };
+  }, []);
 
   // Auto-progress animation for the simulated / interactive storyboard when not playing native video
   useEffect(() => {
@@ -140,7 +214,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
   const handleTimeUpdate = () => {
     if (videoRef.current) {
       setCurrentTime(videoRef.current.currentTime);
-      if (videoRef.current.duration) {
+      if (videoRef.current.duration && !isNaN(videoRef.current.duration)) {
         setDuration(videoRef.current.duration);
       }
     }
@@ -168,14 +242,105 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Upload video and permanently persist it
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setCustomVideoSrc(url);
+    if (!file) return;
+
+    try {
+      setIsUploading(true);
+
+      // Clean up previous blob URL if any
+      if (activeBlobUrlRef.current) {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+      }
+
+      const newBlobUrl = URL.createObjectURL(file);
+      activeBlobUrlRef.current = newBlobUrl;
+      setCustomVideoSrc(newBlobUrl);
+      setVideoFileName(file.name);
       setIsPlaying(true);
       setCurrentTime(0);
+
+      // 1. Save directly into browser IndexedDB (guaranteed persistent across reloads)
+      await saveVideoToDB(file, file.name);
+      setVideoOrigin('indexedDB');
+
+      // 2. Also save to server workspace public/ directory in background
+      try {
+        await fetch('/api/upload-video', {
+          method: 'POST',
+          body: file,
+        });
+      } catch (err) {
+        // Non-critical, IndexedDB already holds it
+      }
+
+      setSaveToast('Video permanently saved! It will now auto-load on every visit.');
+      setTimeout(() => setSaveToast(null), 5000);
+    } catch (err) {
+      console.error('Failed to store video permanently:', err);
+      setSaveToast('Video loaded for this session.');
+      setTimeout(() => setSaveToast(null), 4000);
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
     }
+  };
+
+  // Reset video and revert to interactive storyboard
+  const handleResetVideo = async () => {
+    try {
+      await deleteVideoFromDB();
+      localStorage.removeItem('stylecue_persistent_video_url');
+
+      try {
+        await fetch('/api/delete-video', { method: 'POST' });
+      } catch (err) {}
+
+      if (activeBlobUrlRef.current) {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+        activeBlobUrlRef.current = null;
+      }
+
+      setCustomVideoSrc(null);
+      setVideoOrigin(null);
+      setVideoFileName(null);
+      setCurrentTime(0);
+      setDuration(18);
+      setIsPlaying(true);
+
+      setSaveToast('Reset to default interactive video storyboard.');
+      setTimeout(() => setSaveToast(null), 4000);
+    } catch (err) {
+      console.error('Error resetting video:', err);
+    }
+  };
+
+  // Save persistent external video URL
+  const handleSaveVideoUrl = (e: React.FormEvent) => {
+    e.preventDefault();
+    const url = urlInputValue.trim();
+    if (!url) return;
+
+    if (activeBlobUrlRef.current) {
+      URL.revokeObjectURL(activeBlobUrlRef.current);
+      activeBlobUrlRef.current = null;
+    }
+
+    localStorage.setItem('stylecue_persistent_video_url', url);
+    setCustomVideoSrc(url);
+    setVideoOrigin('url');
+    setVideoFileName(url.split('/').pop()?.split('?')[0] || 'Linked Video');
+    setIsUrlModalOpen(false);
+    setUrlInputValue('');
+    setIsPlaying(true);
+    setCurrentTime(0);
+
+    setSaveToast('Video URL saved permanently! It will auto-load on every visit.');
+    setTimeout(() => setSaveToast(null), 5000);
   };
 
   const handleFullscreenToggle = () => {
@@ -203,8 +368,25 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
       id="video-demo"
       className="px-4 sm:px-8 md:px-16 w-full max-w-[1440px] mx-auto py-16 md:py-24 relative"
     >
+      {/* Toast Notification for Persistent Saving */}
+      {saveToast && (
+        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5 duration-300">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 text-white border border-emerald-500/40 shadow-2xl backdrop-blur-xl text-xs font-mono">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <Check className="w-4 h-4 text-emerald-400" />
+            <span>{saveToast}</span>
+            <button
+              onClick={() => setSaveToast(null)}
+              className="ml-2 text-white/60 hover:text-white"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header Info */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+      <div className="text-center max-w-3xl mx-auto space-y-4 mb-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border text-xs font-mono font-bold uppercase tracking-wider">
           <Film className="w-3.5 h-3.5" style={{ color: themeConfig.primaryAccent }} />
           StyleCue Commercial & Demo Video
@@ -223,11 +405,48 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left / Center: High-End Video Cinema Screen */}
         <div className="lg:col-span-8 space-y-4">
+          {/* Active Video Status Banner (When Video is Persistently Stored) */}
+          {customVideoSrc && (
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl glass-panel border border-emerald-500/25 bg-emerald-950/20 text-xs">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-2 w-2 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span className="font-semibold text-emerald-400">
+                  Video Saved Permanently
+                </span>
+                <span className="opacity-70 text-[11px] hidden sm:inline">
+                  • Loads automatically on every visit ({videoFileName || 'Custom Video'})
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-[11px] font-medium flex items-center gap-1 cursor-pointer"
+                  title="Upload another video to replace this one"
+                >
+                  <Upload className="w-3 h-3" />
+                  Replace
+                </button>
+                <button
+                  onClick={handleResetVideo}
+                  className="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-colors text-[11px] font-medium flex items-center gap-1 cursor-pointer"
+                  title="Remove saved video and restore default showcase"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  Reset
+                </button>
+              </div>
+            </div>
+          )}
+
           <div
             ref={containerRef}
             className="relative rounded-3xl overflow-hidden glass-panel-elevated border border-white/15 shadow-2xl aspect-video group bg-black flex flex-col justify-between"
           >
-            {/* Native Video Element if uploaded or default source */}
+            {/* Native Video Element if uploaded or saved source */}
             {customVideoSrc ? (
               <video
                 ref={videoRef}
@@ -370,7 +589,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* Upload video button */}
+                  {/* Hidden File Input */}
                   <input
                     type="file"
                     ref={fileInputRef}
@@ -378,13 +597,27 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
                     accept="video/mp4,video/webm,video/ogg,video/quicktime"
                     className="hidden"
                   />
+
+                  {/* Upload video button */}
                   <button
                     onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
                     className="px-3 py-1.5 rounded-xl glass-panel border border-white/15 text-[11px] hover:bg-white/15 transition-all flex items-center gap-1.5 cursor-pointer"
-                    title="Load MP4 video file directly into this player"
+                    title="Upload video file once — saved permanently in browser storage"
                   >
                     <Upload className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Replace with MP4 file</span>
+                    <span className="hidden sm:inline">
+                      {isUploading ? 'Saving...' : customVideoSrc ? 'Replace MP4' : 'Upload & Save MP4'}
+                    </span>
+                  </button>
+
+                  {/* URL Button */}
+                  <button
+                    onClick={() => setIsUrlModalOpen(true)}
+                    className="p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+                    title="Load video from URL"
+                  >
+                    <LinkIcon className="w-4 h-4" />
                   </button>
 
                   <button
@@ -398,6 +631,47 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
               </div>
             </div>
           </div>
+
+          {/* Persistent Upload Invitation Banner (Visible when default storyboard is shown) */}
+          {!customVideoSrc && (
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-3xl glass-panel-elevated border border-white/15">
+              <div className="flex items-center gap-3.5">
+                <div
+                  className="p-3 rounded-2xl flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: `${themeConfig.primaryAccent}20`, color: themeConfig.primaryAccent }}
+                >
+                  <HardDrive className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm sm:text-base">Upload Your Commercial Video Once</h4>
+                  <p className="text-xs opacity-75 mt-0.5 leading-relaxed">
+                    Uploaded video files are permanently cached in your browser storage and auto-loaded every time you visit. No repeated uploads required!
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploading}
+                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-bold text-xs text-slate-950 uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+                  style={{ backgroundColor: themeConfig.primaryAccent }}
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{isUploading ? 'Saving Video...' : 'Upload Video File'}</span>
+                </button>
+
+                <button
+                  onClick={() => setIsUrlModalOpen(true)}
+                  className="px-3.5 py-2.5 rounded-xl glass-panel border border-white/15 text-xs hover:bg-white/15 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  title="Or paste a link to a hosted video"
+                >
+                  <LinkIcon className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Use URL</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right Column: Narrative Breakdown & Interactive Story Highlights */}
@@ -465,6 +739,60 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({ onSt
           </div>
         </div>
       </div>
+
+      {/* URL Video Link Modal */}
+      {isUrlModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-md p-6 rounded-3xl glass-panel-elevated border border-white/20 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <LinkIcon className="w-5 h-5" style={{ color: themeConfig.primaryAccent }} />
+                <h3 className="font-bold text-lg">Load Video from URL</h3>
+              </div>
+              <button
+                onClick={() => setIsUrlModalOpen(false)}
+                className="p-1 rounded-lg hover:bg-white/10 text-white/70 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-xs opacity-75 leading-relaxed">
+              Enter a direct link to any MP4/WebM video file hosted on your CDN, Cloudinary, AWS S3, or website. This URL will be saved permanently so you never have to re-enter it.
+            </p>
+
+            <form onSubmit={handleSaveVideoUrl} className="space-y-4">
+              <div>
+                <input
+                  type="url"
+                  placeholder="https://example.com/Stylecue_video.mp4"
+                  value={urlInputValue}
+                  onChange={(e) => setUrlInputValue(e.target.value)}
+                  required
+                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/20 text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/50 font-mono"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsUrlModalOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs hover:bg-white/10 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:opacity-90 cursor-pointer"
+                  style={{ backgroundColor: themeConfig.primaryAccent }}
+                >
+                  Save & Play
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
