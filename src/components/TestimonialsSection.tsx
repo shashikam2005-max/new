@@ -25,18 +25,14 @@ export const TestimonialsSection: React.FC = () => {
         {TESTIMONIALS.map((t) => (
           <div
             key={t.id}
+            id={`testimonial-card-${t.id}`}
             className="glass-panel p-8 sm:p-10 rounded-3xl border flex flex-col justify-between group hover:border-opacity-100 transition-all duration-300 shadow-xl relative"
           >
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
-                  ))}
-                </div>
-                <span className="text-[11px] px-3 py-1 rounded-full font-mono font-bold glass-panel" style={{ color: themeConfig.secondaryAccent }}>
-                  {t.outletOrAvatar}
-                </span>
+              <div className="flex items-center gap-1 text-amber-400">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400" />
+                ))}
               </div>
 
               <p className="text-base sm:text-lg opacity-90 leading-relaxed italic">
@@ -44,17 +40,8 @@ export const TestimonialsSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-white/10 flex items-center gap-4">
-              <img
-                src={t.avatarUrl}
-                alt={t.author}
-                className="w-12 h-12 rounded-full object-cover border-2 shadow-md"
-                style={{ borderColor: themeConfig.primaryAccent }}
-              />
-              <div>
-                <h4 className="text-sm font-bold">{t.author}</h4>
-                <p className="text-xs opacity-60 font-mono">{t.title}</p>
-              </div>
+            <div className="mt-8 pt-4 border-t border-white/10">
+              <h4 className="text-base font-semibold tracking-tight">{t.author}</h4>
             </div>
           </div>
         ))}
